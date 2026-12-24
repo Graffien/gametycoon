@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Explicit Auto Backup exclusion rules for Android 11 (API 30) and lower.
+    Durable career saves sync exclusively via authenticated Firebase Firestore;
+    local offline caches, auth tokens, and local databases are excluded from OS backup.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="pixelforge_local_career_backups_v1.xml" />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="file" path="." />
+</full-backup-content>

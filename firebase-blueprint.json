@@ -1,0 +1,240 @@
+{
+  "entities": {
+    "SaveSlot": {
+      "title": "SaveSlot",
+      "description": "Lightweight cloud career summary slot (slot_1..slot_3) rendered in the Career Hub without downloading heavy career state. Inline careerMap is strictly forbidden on new writes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the path userId."
+        },
+        "slotIndex": {
+          "type": "integer",
+          "description": "Career slot index from 1 to 3 matching document ID slot_{slotIndex}."
+        },
+        "studioName": {
+          "type": "string",
+          "description": "Player-chosen game studio name (1-40 chars)."
+        },
+        "founderName": {
+          "type": "string",
+          "description": "Founder character name (1-40 chars)."
+        },
+        "currentYear": {
+          "type": "integer",
+          "description": "Current in-game simulation year (1980-2200, monotonically non-decreasing except on clean Day-1 reset)."
+        },
+        "currentMonth": {
+          "type": "integer",
+          "description": "Current in-game month (1-12)."
+        },
+        "currentWeek": {
+          "type": "integer",
+          "description": "Current in-game week within month (1-4)."
+        },
+        "cash": {
+          "type": "integer",
+          "description": "Current studio cash balance in dollars (bounded per-sync delta)."
+        },
+        "fans": {
+          "type": "integer",
+          "description": "Total studio fan count (bounded per-sync delta)."
+        },
+        "fanLoyalty": {
+          "type": "integer",
+          "description": "Fan community loyalty score (0-100)."
+        },
+        "researchPoints": {
+          "type": "integer",
+          "description": "Accumulated research points (bounded per-sync delta)."
+        },
+        "gamesReleased": {
+          "type": "integer",
+          "description": "Total released game count (monotonically non-decreasing except on clean reset)."
+        },
+        "trophiesCount": {
+          "type": "integer",
+          "description": "Total Golden Cartridge trophies won (monotonically non-decreasing except on clean reset)."
+        },
+        "studioTier": {
+          "type": "integer",
+          "description": "Studio headquarters tier (1-4, max +1 tier jump per sync)."
+        },
+        "saveVersion": {
+          "type": "integer",
+          "description": "Optional schema version (1=legacy USD only, 2=integer dual-currency TRY kurus + USD cents)."
+        },
+        "tryKurus": {
+          "type": "integer",
+          "description": "Optional domestic Turkish Lira balance stored as integer kurus (1 TRY = 100 kurus)."
+        },
+        "usdCents": {
+          "type": "integer",
+          "description": "Optional export/server USD balance stored as integer cents (1 USD = 100 cents)."
+        },
+        "stateChecksum": {
+          "type": "string",
+          "description": "Optional 32-char lowercase hex SHA-256 career state fingerprint matching saveSlotPayloads."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Monotonic server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "slotIndex",
+        "studioName",
+        "founderName",
+        "currentYear",
+        "currentMonth",
+        "currentWeek",
+        "cash",
+        "fans",
+        "fanLoyalty",
+        "researchPoints",
+        "gamesReleased",
+        "trophiesCount",
+        "studioTier",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SaveSlotPayload": {
+      "title": "SaveSlotPayload",
+      "description": "On-demand full career simulation state payload (slot_1..slot_3) fetched via single point-read only when a player opens a slot. Atomically paired with SaveSlot.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the path userId."
+        },
+        "slotIndex": {
+          "type": "integer",
+          "description": "Career slot index from 1 to 3 matching document ID slot_{slotIndex}."
+        },
+        "saveVersion": {
+          "type": "integer",
+          "description": "Optional payload schema version (2=dual-currency economy)."
+        },
+        "stateChecksum": {
+          "type": "string",
+          "description": "Optional 32-char lowercase hex SHA-256 career state fingerprint matching saveSlots."
+        },
+        "careerMap": {
+          "type": "object",
+          "description": "Native Firestore Map (10-80 keys) with strictly bounded rooms, staff, releasedGames, newsFeed, trophies, dailyMissions, foundedYear, studioPrestige, creditScore, and nested economy map."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Monotonic server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "slotIndex",
+        "careerMap",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HallOfFameRecord": {
+      "title": "HallOfFameRecord",
+      "description": "Cross-career trophy and hit game milestone record with monotonic unitsSold and immutable awards.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "studioName": {
+          "type": "string",
+          "description": "Name of studio that created the hit title."
+        },
+        "gameTitle": {
+          "type": "string",
+          "description": "Released game title."
+        },
+        "genre": {
+          "type": "string",
+          "description": "Game genre allowlist label (Action, RPG, Strategy, Simulation, Adventure, Puzzle, Racing, Platformer, Tabletop, Hyper-Casual, Esports, Horror, Open World RP)."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Game topic label."
+        },
+        "reviewScore": {
+          "type": "number",
+          "description": "Aggregate critic review score (0.0-10.0)."
+        },
+        "unitsSold": {
+          "type": "integer",
+          "description": "Total copies sold (monotonically non-decreasing on update)."
+        },
+        "releaseYear": {
+          "type": "integer",
+          "description": "Year the title launched."
+        },
+        "awardTitle": {
+          "type": "string",
+          "description": "Optional Golden Cartridge award label (immutable once set)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Monotonic server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "studioName",
+        "gameTitle",
+        "genre",
+        "topic",
+        "reviewScore",
+        "unitsSold",
+        "releaseYear",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/saveSlots/{slotId}": {
+      "schema": {
+        "$ref": "#/entities/SaveSlot"
+      },
+      "description": "Per-user lightweight cloud career summaries (slot_1..slot_3, ordered by slotIndex ASC, max list limit 3)."
+    },
+    "/users/{userId}/saveSlotPayloads/{slotId}": {
+      "schema": {
+        "$ref": "#/entities/SaveSlotPayload"
+      },
+      "description": "Per-user heavy career state payloads fetched on demand via single point-read (get only; bulk list forbidden)."
+    },
+    "/users/{userId}/hallOfFame/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/HallOfFameRecord"
+      },
+      "description": "Per-user Hall of Fame showcase of top-rated games and Golden Cartridge awards (cursor-paginated Top 20 with genre filtering)."
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "eraPlatforms": [
+    {
+      "id": "plat_jeton_atari",
+      "name": "Jetonlu Atari Salonu",
+      "maker": "Kemeraltı Elektronik",
+      "launchYear": 1984,
+      "retireYear": 1995,
+      "licenseCost": 0,
+      "marketSharePct": 22,
+      "preferredAudience": "TEENS",
+      "eraTag": "ARCADE"
+    },
+    {
+      "id": "plat_lan_webportal",
+      "name": "KafeNet & Web Oyun Portalı",
+      "maker": "AnadoluNet",
+      "launchYear": 1994,
+      "retireYear": 2012,
+      "licenseCost": 12000,
+      "marketSharePct": 26,
+      "preferredAudience": "EVERYONE",
+      "eraTag": "LAN_WEB"
+    },
+    {
+      "id": "plat_sosyal_ag",
+      "name": "YüzDefteri Sosyal Oyunlar",
+      "maker": "SosyalKare",
+      "launchYear": 2006,
+      "retireYear": 2018,
+      "licenseCost": 18000,
+      "marketSharePct": 24,
+      "preferredAudience": "EVERYONE",
+      "eraTag": "SOCIAL"
+    },
+    {
+      "id": "plat_droid_market",
+      "name": "DroidPazar Mobil",
+      "maker": "YeşilRobot Mobil",
+      "launchYear": 2008,
+      "retireYear": 2038,
+      "licenseCost": 15000,
+      "marketSharePct": 38,
+      "preferredAudience": "EVERYONE",
+      "eraTag": "MOBILE_VOLUME"
+    },
+    {
+      "id": "plat_elma_store",
+      "name": "ElmaCep Mağaza",
+      "maker": "KuzeyMeyve Teknoloji",
+      "launchYear": 2008,
+      "retireYear": 2038,
+      "licenseCost": 28000,
+      "marketSharePct": 27,
+      "preferredAudience": "EVERYONE",
+      "eraTag": "MOBILE_PREMIUM"
+    },
+    {
+      "id": "plat_buhar_pc",
+      "name": "BuharStore Dijital PC",
+      "maker": "Vana Dijital",
+      "launchYear": 2004,
+      "retireYear": 2038,
+      "licenseCost": 16000,
+      "marketSharePct": 34,
+      "preferredAudience": "TEENS",
+      "eraTag": "DIGITAL_PC"
+    },
+    {
+      "id": "plat_bulut_crossplay",
+      "name": "BulutOyun & Cross-Play Pass",
+      "maker": "NebulaPlay",
+      "launchYear": 2020,
+      "retireYear": 2040,
+      "licenseCost": 42000,
+      "marketSharePct": 30,
+      "preferredAudience": "EVERYONE",
+      "eraTag": "CLOUD_SUB"
+    }
+  ],
+  "officeStages": [
+    {
+      "id": "BODRUM_OGRENCI",
+      "stageIndex": 1,
+      "nameTr": "Bodrum / Öğrenci Evi",
+      "nameEn": "Basement / Dorm",
+      "taxDiscountBps": 0,
+      "serverSubsidyBps": 0,
+      "exportGrantBps": 0,
+      "unlockTryKurus": 0
+    },
+    {
+      "id": "DAIRE_SAHIS",
+      "stageIndex": 2,
+      "nameTr": "Daire Ofis (Şahıs Şirketi)",
+      "nameEn": "Apartment Studio",
+      "taxDiscountBps": 250,
+      "serverSubsidyBps": 400,
+      "exportGrantBps": 200,
+      "unlockTryKurus": 45000000
+    },
+    {
+      "id": "TEKNOKENT_KULUCKA",
+      "stageIndex": 3,
+      "nameTr": "Teknokent Kuluçka Merkezi",
+      "nameEn": "Technopark Incubator",
+      "taxDiscountBps": 1000,
+      "serverSubsidyBps": 1200,
+      "exportGrantBps": 600,
+      "unlockTryKurus": 180000000
+    },
+    {
+      "id": "ARGE_IHRACAT",
+      "stageIndex": 4,
+      "nameTr": "Ar-Ge & İhracat Merkezi",
+      "nameEn": "R&D & Export Hub",
+      "taxDiscountBps": 1500,
+      "serverSubsidyBps": 1800,
+      "exportGrantBps": 1100,
+      "unlockTryKurus": 600000000
+    },
+    {
+      "id": "GLOBAL_KAMPUS",
+      "stageIndex": 5,
+      "nameTr": "Global Kampüs & Oyun Fuarı",
+      "nameEn": "Global Campus & Expo HQ",
+      "taxDiscountBps": 1800,
+      "serverSubsidyBps": 2200,
+      "exportGrantBps": 1500,
+      "unlockTryKurus": 2000000000
+    }
+  ],
+  "researchNodes": [
+    {
+      "id": "res_regional_pricing",
+      "nameTr": "Bölgesel Fiyatlandırma Motoru",
+      "nameEn": "Regional Pricing Engine",
+      "descTr": "TL ve USD fiyatları otomatik dengeler; yerel itibar + ihracat verimi artar.",
+      "descEn": "Balances local TRY and global USD pricing for volume and margin.",
+      "category": "DESIGN",
+      "rpCost": 18,
+      "cashCost": 6000,
+      "techPower": 14,
+      "minYear": 1984
+    },
+    {
+      "id": "res_anticheat_shield",
+      "nameTr": "Anti-Cheat & Hile Kalkanı",
+      "nameEn": "Anti-Cheat Shield",
+      "descTr": "Okey 101, FPS ve MOBA oyunlarında hileci ve bot kaçaklarını engeller.",
+      "descEn": "Blocks cheaters and bots in competitive and tabletop online games.",
+      "category": "ENGINE",
+      "rpCost": 24,
+      "cashCost": 9500,
+      "techPower": 22,
+      "minYear": 1986
+    },
+    {
+      "id": "res_epin_payment",
+      "nameTr": "E-Pin & Yerel Ödeme Sistemi",
+      "nameEn": "E-Pin & Local Billing",
+      "descTr": "Kredi kartsız mobil/kafe oyuncularından +%12 iç pazar IAP geliri sağlar.",
+      "descEn": "Unlocks prepaid E-Pin billing for +12% domestic F2P revenue.",
+      "category": "DESIGN",
+      "rpCost": 22,
+      "cashCost": 8500,
+      "techPower": 18,
+      "minYear": 1987
+    },
+    {
+      "id": "res_streamer_drops",
+      "nameTr": "Yayıncı & Drop Kampanyası",
+      "nameEn": "Streamer & Drop Campaigns",
+      "descTr": "Canlı yayın ödülleriyle lansman Hype ve organik indirmeyi büyütür.",
+      "descEn": "Boosts launch hype and organic downloads through live-stream drops.",
+      "category": "DESIGN",
+      "rpCost": 26,
+      "cashCost": 11000,
+      "techPower": 20,
+      "minYear": 1988
+    },
+    {
+      "id": "res_esports_league",
+      "nameTr": "E-Spor Ligi & Turnuva Altyapısı",
+      "nameEn": "Esports League Framework",
+      "descTr": "Ödüllü turnuvalar ve seyirci moduyla uzun ömürlü topluluk yaratır.",
+      "descEn": "Enables competitive leagues and spectator modes for long-tail retention.",
+      "category": "ENGINE",
+      "rpCost": 34,
+      "cashCost": 18000,
+      "techPower": 28,
+      "minYear": 1990
+    },
+    {
+      "id": "res_elo_matchmaking",
+      "nameTr": "Elo Eşleştirme (Matchmaking)",
+      "nameEn": "Elo Matchmaking Engine",
+      "descTr": "Eşit seviyeli masa ve maçlar kurarak D7 oyuncu tutma oranını yükseltir.",
+      "descEn": "Matches skill-balanced tables and lobbies to boost D7 retention.",
+      "category": "ENGINE",
+      "rpCost": 28,
+      "cashCost": 13500,
+      "techPower": 26,
+      "minYear": 1989
+    },
+    {
+      "id": "res_ai_localization",
+      "nameTr": "AI Destekli Çoklu Lokalizasyon",
+      "nameEn": "AI-Assisted Localization",
+      "descTr": "12 dile hızlı çeviri ile ihracat USD satışlarını ve eleştirmen puanını artırır.",
+      "descEn": "Fast multi-language support raising global USD export demand.",
+      "category": "AUDIO",
+      "rpCost": 30,
+      "cashCost": 15000,
+      "techPower": 24,
+      "minYear": 1992
+    },
+    {
+      "id": "res_ingame_moderation",
+      "nameTr": "Oyun İçi Moderasyon & Sohbet Filtresi",
+      "nameEn": "In-Game Moderation Suite",
+      "descTr": "Masa kaçanları ve toksik sohbeti temizler; mağaza yıldızını korur.",
+      "descEn": "Curbs table-leavers and toxic chat to protect store ratings.",
+      "category": "DESIGN",
+      "rpCost": 20,
+      "cashCost": 7500,
+      "techPower": 16,
+      "minYear": 1986
+    }
+  ],
+  "rivalStudios": [
+    { "id": "riv_bozkir_kilic", "name": "Bozkır Kılıç Stüdyo", "specialtyGenre": "RPG", "reputation": 74, "accentHex": "0xFFE25D48" },
+    { "id": "riv_zirve_okey", "name": "Zirve Taş & Masa", "specialtyGenre": "TABLETOP", "reputation": 78, "accentHex": "0xFFF4A932" },
+    { "id": "riv_seker_patlat", "name": "KüpPatlat Mobil", "specialtyGenre": "PUZZLE", "reputation": 84, "accentHex": "0xFF48C9B0" },
+    { "id": "riv_kafe_arena", "name": "KafeArena E-Spor", "specialtyGenre": "ESPORTS", "reputation": 72, "accentHex": "0xFF56CCF2" },
+    { "id": "riv_gece_koyu", "name": "Karanlık Köy Yapım", "specialtyGenre": "HORROR", "reputation": 66, "accentHex": "0xFFB388FF" },
+    { "id": "riv_hizli_tik", "name": "3Saniye HiperOyun", "specialtyGenre": "HYPER_CASUAL", "reputation": 70, "accentHex": "0xFF6FD058" },
+    { "id": "riv_bogaz_rp", "name": "BoğazŞehir RP Lab", "specialtyGenre": "OPEN_WORLD_RP", "reputation": 68, "accentHex": "0xFFFFB300" },
+    { "id": "riv_anadolu_sim", "name": "Otoyol & Esnaf Sim", "specialtyGenre": "SIMULATION", "reputation": 69, "accentHex": "0xFFD69F6E" },
+    { "id": "riv_nordic_fjord", "name": "FjordCraft Interactive", "specialtyGenre": "STRATEGY", "reputation": 82, "accentHex": "0xFF64B5F6" },
+    { "id": "riv_sakura_arcade", "name": "SakuraPixel Works", "specialtyGenre": "ACTION", "reputation": 86, "accentHex": "0xFFEC407A" },
+    { "id": "riv_silicon_turbo", "name": "TurboVadi Studios", "specialtyGenre": "RACING", "reputation": 79, "accentHex": "0xFFFF7043" },
+    { "id": "riv_indie_fener", "name": "Fener İndie Kolektifi", "specialtyGenre": "ADVENTURE", "reputation": 64, "accentHex": "0xFF26A69A" }
+  ]
+}

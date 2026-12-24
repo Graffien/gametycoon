@@ -1,0 +1,286 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net (Pillar: Zero-Trust Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlotId(slotId) {
+      return slotId is string && slotId.matches('^slot_[1-3]$');
+    }
+
+    function matchesSlotIndex(slotId, slotIndex) {
+      return slotIndex is int &&
+             slotIndex >= 1 &&
+             slotIndex <= 3 &&
+             slotId == ('slot_' + string(slotIndex));
+    }
+
+    function isValidChecksum(cs) {
+      return cs is string && cs.size() == 32 && cs.matches('^[a-f0-9]{32}$');
+    }
+
+    function isValidGenre(genre) {
+      return genre in [
+        'Action', 'RPG', 'Strategy', 'Simulation',
+        'Adventure', 'Puzzle', 'Racing', 'Platformer',
+        'Tabletop', 'Hyper-Casual', 'Esports', 'Horror', 'Open World RP'
+      ];
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function totalCareerWeeks(data) {
+      return data.currentYear * 48 + data.currentMonth * 4 + data.currentWeek;
+    }
+
+    function isValidSaveSlotSummary(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.slotIndex is int && data.slotIndex >= 1 && data.slotIndex <= 3 &&
+             data.studioName is string && data.studioName.size() >= 1 && data.studioName.size() <= 40 &&
+             data.founderName is string && data.founderName.size() >= 1 && data.founderName.size() <= 40 &&
+             data.currentYear is int && data.currentYear >= 1980 && data.currentYear <= 2200 &&
+             data.currentMonth is int && data.currentMonth >= 1 && data.currentMonth <= 12 &&
+             data.currentWeek is int && data.currentWeek >= 1 && data.currentWeek <= 4 &&
+             data.cash is int && data.cash >= -50000000 && data.cash <= 999999999999 &&
+             data.fans is int && data.fans >= 0 && data.fans <= 999999999 &&
+             data.fanLoyalty is int && data.fanLoyalty >= 0 && data.fanLoyalty <= 100 &&
+             data.researchPoints is int && data.researchPoints >= 0 && data.researchPoints <= 999999999 &&
+             data.gamesReleased is int && data.gamesReleased >= 0 && data.gamesReleased <= 10000 &&
+             data.trophiesCount is int && data.trophiesCount >= 0 && data.trophiesCount <= 10000 &&
+             data.studioTier is int && data.studioTier >= 1 && data.studioTier <= 4 &&
+             (!('saveVersion' in data) || (data.saveVersion is int && data.saveVersion >= 1 && data.saveVersion <= 99)) &&
+             (!('tryKurus' in data) || (data.tryKurus is int && data.tryKurus >= -5000000000000 && data.tryKurus <= 999999999999999)) &&
+             (!('usdCents' in data) || (data.usdCents is int && data.usdCents >= -50000000000 && data.usdCents <= 99999999999999)) &&
+             (!('stateChecksum' in data) || isValidChecksum(data.stateChecksum)) &&
+             !('careerMap' in data);
+    }
+
+    // Action branch 1: Monotonic career progression with anti-inflation delta bounds
+    function isValidProgressionUpdate(inc, ex) {
+      return totalCareerWeeks(inc) >= totalCareerWeeks(ex) &&
+             inc.gamesReleased >= ex.gamesReleased &&
+             inc.gamesReleased <= ex.gamesReleased + 20 &&
+             inc.trophiesCount >= ex.trophiesCount &&
+             inc.trophiesCount <= ex.trophiesCount + 10 &&
+             inc.studioTier >= ex.studioTier &&
+             inc.studioTier <= ex.studioTier + 1 &&
+             inc.cash <= ex.cash + 500000000 &&
+             inc.researchPoints <= ex.researchPoints + 50000 &&
+             inc.fans <= ex.fans + 5000000 &&
+             (!('tryKurus' in inc) || !('tryKurus' in ex) || inc.tryKurus <= ex.tryKurus + 500000000000) &&
+             (!('usdCents' in inc) || !('usdCents' in ex) || inc.usdCents <= ex.usdCents + 50000000000);
+    }
+
+    // Action branch 2: Legitimate fresh Day-1 career overwrite in an existing slot
+    function isValidFreshCareerReset(inc) {
+      return inc.currentYear == 1984 &&
+             inc.currentMonth == 1 &&
+             inc.currentWeek == 1 &&
+             inc.gamesReleased == 0 &&
+             inc.trophiesCount == 0 &&
+             inc.studioTier == 1 &&
+             inc.cash >= 0 && inc.cash <= 150000 &&
+             inc.researchPoints >= 0 && inc.researchPoints <= 100 &&
+             inc.fans >= 0 && inc.fans <= 1000 &&
+             (!('tryKurus' in inc) || (inc.tryKurus >= 0 && inc.tryKurus <= 50000000)) &&
+             (!('usdCents' in inc) || (inc.usdCents >= 0 && inc.usdCents <= 15000000));
+    }
+
+    function isValidCareerMap(m) {
+      return m is map &&
+             m.size() >= 10 && m.size() <= 80 &&
+             m.foundedYear is int && m.foundedYear >= 1980 && m.foundedYear <= 2200 &&
+             m.studioPrestige is int && m.studioPrestige >= 0 && m.studioPrestige <= 100000 &&
+             m.creditScore is int && m.creditScore >= 300 && m.creditScore <= 900 &&
+             m.rooms is list && m.rooms.size() <= 16 &&
+             m.staff is list && m.staff.size() <= 40 &&
+             m.releasedGames is list && m.releasedGames.size() <= 30 &&
+             m.newsFeed is list && m.newsFeed.size() <= 25 &&
+             m.trophies is list && m.trophies.size() <= 200 &&
+             m.dailyMissions is list && m.dailyMissions.size() <= 5 &&
+             m.dailyMissionStreak is int && m.dailyMissionStreak >= 0 && m.dailyMissionStreak <= 3650 &&
+             (!('economy' in m) || (m.economy is map && m.economy.size() <= 40));
+    }
+
+    function isValidSaveSlotPayload(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.slotIndex is int && data.slotIndex >= 1 && data.slotIndex <= 3 &&
+             (!('saveVersion' in data) || (data.saveVersion is int && data.saveVersion >= 1 && data.saveVersion <= 99)) &&
+             (!('stateChecksum' in data) || isValidChecksum(data.stateChecksum)) &&
+             isValidCareerMap(data.careerMap);
+    }
+
+    function isValidHallOfFameRecord(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.studioName is string && data.studioName.size() >= 1 && data.studioName.size() <= 40 &&
+             data.gameTitle is string && data.gameTitle.size() >= 1 && data.gameTitle.size() <= 50 &&
+             data.genre is string && isValidGenre(data.genre) &&
+             data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 30 &&
+             data.reviewScore is number && data.reviewScore >= 0 && data.reviewScore <= 10 &&
+             data.unitsSold is int && data.unitsSold >= 0 && data.unitsSold <= 999999999 &&
+             data.releaseYear is int && data.releaseYear >= 1980 && data.releaseYear <= 2200 &&
+             (!('awardTitle' in data) || data.awardTitle == null || (data.awardTitle is string && data.awardTitle.size() <= 60));
+    }
+
+    match /users/{userId}/saveSlots/{slotId} {
+      allow get: if isOwner(userId) && isValidSlotId(slotId);
+      allow list: if isOwner(userId) &&
+                     request.query.limit != null &&
+                     request.query.limit <= 3;
+
+      allow create: if isOwner(userId) &&
+                       isValidSlotId(slotId) &&
+                       matchesSlotIndex(slotId, incoming().slotIndex) &&
+                       incoming().keys().hasAll([
+                         'userId', 'slotIndex', 'studioName', 'founderName',
+                         'currentYear', 'currentMonth', 'currentWeek',
+                         'cash', 'fans', 'fanLoyalty', 'researchPoints',
+                         'gamesReleased', 'trophiesCount', 'studioTier',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'slotIndex', 'studioName', 'founderName',
+                         'currentYear', 'currentMonth', 'currentWeek',
+                         'cash', 'fans', 'fanLoyalty', 'researchPoints',
+                         'gamesReleased', 'trophiesCount', 'studioTier',
+                         'saveVersion', 'tryKurus', 'usdCents', 'stateChecksum',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidSaveSlotSummary(incoming(), userId) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       existsAfter(/databases/$(database)/documents/users/$(userId)/saveSlotPayloads/$(slotId));
+
+      allow update: if isOwner(userId) &&
+                       isValidSlotId(slotId) &&
+                       matchesSlotIndex(slotId, incoming().slotIndex) &&
+                       isValidSaveSlotSummary(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().slotIndex == existing().slotIndex &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().updatedAt >= existing().updatedAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'studioName', 'founderName',
+                         'currentYear', 'currentMonth', 'currentWeek',
+                         'cash', 'fans', 'fanLoyalty', 'researchPoints',
+                         'gamesReleased', 'trophiesCount', 'studioTier',
+                         'saveVersion', 'tryKurus', 'usdCents', 'stateChecksum',
+                         'careerMap', 'updatedAt'
+                       ]) &&
+                       (
+                         isValidProgressionUpdate(incoming(), existing()) ||
+                         isValidFreshCareerReset(incoming())
+                       ) &&
+                       existsAfter(/databases/$(database)/documents/users/$(userId)/saveSlotPayloads/$(slotId));
+
+      allow delete: if isOwner(userId) && isValidSlotId(slotId);
+    }
+
+    match /users/{userId}/saveSlotPayloads/{slotId} {
+      allow get: if isOwner(userId) && isValidSlotId(slotId);
+      // Bulk listing of heavy career payloads is forbidden; open one slot via point-read get()
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidSlotId(slotId) &&
+                       matchesSlotIndex(slotId, incoming().slotIndex) &&
+                       incoming().keys().hasAll([
+                         'userId', 'slotIndex', 'careerMap', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'slotIndex', 'saveVersion', 'stateChecksum',
+                         'careerMap', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidSaveSlotPayload(incoming(), userId) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       existsAfter(/databases/$(database)/documents/users/$(userId)/saveSlots/$(slotId));
+
+      allow update: if isOwner(userId) &&
+                       isValidSlotId(slotId) &&
+                       matchesSlotIndex(slotId, incoming().slotIndex) &&
+                       isValidSaveSlotPayload(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().slotIndex == existing().slotIndex &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().updatedAt >= existing().updatedAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'saveVersion', 'stateChecksum', 'careerMap', 'updatedAt'
+                       ]) &&
+                       existsAfter(/databases/$(database)/documents/users/$(userId)/saveSlots/$(slotId));
+
+      allow delete: if isOwner(userId) && isValidSlotId(slotId);
+    }
+
+    match /users/{userId}/hallOfFame/{recordId} {
+      allow get: if isOwner(userId) && isValidId(recordId);
+      allow list: if isOwner(userId) &&
+                     request.query.limit != null &&
+                     request.query.limit <= 20;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(recordId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'studioName', 'gameTitle', 'genre', 'topic',
+                         'reviewScore', 'unitsSold', 'releaseYear',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'studioName', 'gameTitle', 'genre', 'topic',
+                         'reviewScore', 'unitsSold', 'releaseYear', 'awardTitle',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidHallOfFameRecord(incoming(), userId) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time;
+
+      allow update: if isOwner(userId) &&
+                       isValidId(recordId) &&
+                       isValidHallOfFameRecord(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().updatedAt >= existing().updatedAt &&
+                       incoming().unitsSold >= existing().unitsSold &&
+                       incoming().unitsSold <= existing().unitsSold + 50000000 &&
+                       (!('awardTitle' in existing()) || existing().awardTitle == null || existing().awardTitle == '' || incoming().awardTitle == existing().awardTitle) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'unitsSold', 'awardTitle', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(recordId);
+    }
+  }
+}

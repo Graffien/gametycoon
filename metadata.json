@@ -1,0 +1,6 @@
+{
+  "name": "PixelForge Tycoon",
+  "description": "Warm 16-bit retro game studio business simulation with interactive rooms, custom game engines, console R&D, awards, and multi-device cloud saves.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

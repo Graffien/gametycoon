@@ -1,0 +1,51 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "hallOfFame",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "reviewScore",
+          "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "unitsSold",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "hallOfFame",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "genre",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "reviewScore",
+          "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "unitsSold",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "hallOfFame",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "releaseYear",
+          "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "reviewScore",
+          "order": "DESCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "pillars": [
+    "networkInfra",
+    "coreGameplay",
+    "narrative",
+    "economyBalance",
+    "levelTableDesign",
+    "botAiAntiCheat",
+    "visualUi",
+    "audioAtmosphere",
+    "communityLiveOps"
+  ],
+  "genres": [
+    {
+      "id": "TABLETOP",
+      "nameTr": "Masa & Okey 101",
+      "nameEn": "Tabletop & Okey 101",
+      "subgenresTr": ["Okey", "Okey 101", "Batak", "Tavla", "Pişti", "Kelime"],
+      "techDesignRatioBps": 5800,
+      "onlineFocused": true,
+      "pillarWeightsBps": {
+        "networkInfra": 1800,
+        "coreGameplay": 1300,
+        "narrative": 200,
+        "economyBalance": 1600,
+        "levelTableDesign": 1000,
+        "botAiAntiCheat": 1700,
+        "visualUi": 900,
+        "audioAtmosphere": 500,
+        "communityLiveOps": 1000
+      }
+    },
+    {
+      "id": "PUZZLE",
+      "nameTr": "Bulmaca / Match-3",
+      "nameEn": "Puzzle / Match-3",
+      "subgenresTr": ["Match-3", "Birleştirme", "Kelime Avı"],
+      "techDesignRatioBps": 4400,
+      "onlineFocused": false,
+      "pillarWeightsBps": {
+        "networkInfra": 700,
+        "coreGameplay": 2000,
+        "narrative": 500,
+        "economyBalance": 1800,
+        "levelTableDesign": 1700,
+        "botAiAntiCheat": 500,
+        "visualUi": 1300,
+        "audioAtmosphere": 700,
+        "communityLiveOps": 800
+      }
+    },
+    {
+      "id": "ESPORTS",
+      "nameTr": "Rekabetçi / E-Spor",
+      "nameEn": "Esports (FPS / MOBA)",
+      "subgenresTr": ["Taktiksel FPS", "MOBA", "Arena Savaş"],
+      "techDesignRatioBps": 6600,
+      "onlineFocused": true,
+      "pillarWeightsBps": {
+        "networkInfra": 2100,
+        "coreGameplay": 1600,
+        "narrative": 300,
+        "economyBalance": 1200,
+        "levelTableDesign": 1100,
+        "botAiAntiCheat": 1800,
+        "visualUi": 700,
+        "audioAtmosphere": 500,
+        "communityLiveOps": 700
+      }
+    },
+    {
+      "id": "OPEN_WORLD_RP",
+      "nameTr": "Açık Dünya / RP",
+      "nameEn": "Open World / RP",
+      "subgenresTr": ["Şehir RP", "Topluluk Sunucusu", "Hayatta Kalma"],
+      "techDesignRatioBps": 5600,
+      "onlineFocused": true,
+      "pillarWeightsBps": {
+        "networkInfra": 1600,
+        "coreGameplay": 1200,
+        "narrative": 1300,
+        "economyBalance": 1300,
+        "levelTableDesign": 1200,
+        "botAiAntiCheat": 900,
+        "visualUi": 900,
+        "audioAtmosphere": 600,
+        "communityLiveOps": 1000
+      }
+    },
+    {
+      "id": "HYPER_CASUAL",
+      "nameTr": "Hiper-Gündelik",
+      "nameEn": "Hyper-Casual",
+      "subgenresTr": ["Tek Dokunuş", "Koşucu", "Refleks"],
+      "techDesignRatioBps": 3500,
+      "onlineFocused": false,
+      "pillarWeightsBps": {
+        "networkInfra": 400,
+        "coreGameplay": 2600,
+        "narrative": 200,
+        "economyBalance": 1400,
+        "levelTableDesign": 1700,
+        "botAiAntiCheat": 300,
+        "visualUi": 2000,
+        "audioAtmosphere": 800,
+        "communityLiveOps": 600
+      }
+    },
+    {
+      "id": "HORROR",
+      "nameTr": "Korku / Gerilim",
+      "nameEn": "Horror / Thriller",
+      "subgenresTr": ["Psikolojik Korku", "Köy Gerilimi", "Co-op Korku"],
+      "techDesignRatioBps": 4200,
+      "onlineFocused": false,
+      "pillarWeightsBps": {
+        "networkInfra": 600,
+        "coreGameplay": 1300,
+        "narrative": 2100,
+        "economyBalance": 400,
+        "levelTableDesign": 1500,
+        "botAiAntiCheat": 500,
+        "visualUi": 1400,
+        "audioAtmosphere": 1900,
+        "communityLiveOps": 300
+      }
+    },
+    {
+      "id": "ACTION",
+      "nameTr": "Aksiyon",
+      "nameEn": "Action",
+      "subgenresTr": ["Hack & Slash", "Platform Aksiyon"],
+      "techDesignRatioBps": 5200,
+      "onlineFocused": false,
+      "pillarWeightsBps": {
+        "networkInfra": 600,
+        "coreGameplay": 2200,
+        "narrative": 800,
+        "economyBalance": 700,
+        "levelTableDesign": 1600,
+        "botAiAntiCheat": 800,
+        "visualUi": 1600,
+        "audioAtmosphere": 1200,
+        "communityLiveOps": 500
+      }
+    },
+    {
+      "id": "RPG",
+      "nameTr": "RYO (RPG)",
+      "nameEn": "RPG",
+      "subgenresTr": ["Aksiyon RPG", "Sıra Tabanlı RPG"],
+      "techDesignRatioBps": 4600,
+      "onlineFocused": false,
+      "pillarWeightsBps": {
+        "networkInfra": 700,
+        "coreGameplay": 1500,
+        "narrative": 2200,
+        "economyBalance": 1200,
+        "levelTableDesign": 1500,
+        "botAiAntiCheat": 500,
+        "visualUi": 1100,
+        "audioAtmosphere": 900,
+        "communityLiveOps": 400
+      }
+    },
+    {
+      "id": "STRATEGY",
+      "nameTr": "Strateji",
+      "nameEn": "Strategy",
+      "subgenresTr": ["Gerçek Zamanlı", "Grand Strateji"],
+      "techDesignRatioBps": 6000,
+      "onlineFocused": false,
+      "pillarWeightsBps": {
+        "networkInfra": 1000,
+        "coreGameplay": 1600,
+        "narrative": 800,
+        "economyBalance": 1800,
+        "levelTableDesign": 1500,
+        "botAiAntiCheat": 1500,
+        "visualUi": 800,
+        "audioAtmosphere": 500,
+        "communityLiveOps": 500
+      }
+    },
+    {
+      "id": "SIMULATION",
+      "nameTr": "Simülasyon",
+      "nameEn": "Simulation",
+      "subgenresTr": ["İşletme", "Sürüş", "Yaşam"],
+      "techDesignRatioBps": 5500,
+      "onlineFocused": false,
+      "pillarWeightsBps": {
+        "networkInfra": 600,
+        "coreGameplay": 1700,
+        "narrative": 600,
+        "economyBalance": 2000,
+        "levelTableDesign": 1500,
+        "botAiAntiCheat": 900,
+        "visualUi": 1200,
+        "audioAtmosphere": 800,
+        "communityLiveOps": 700
+      }
+    },
+    {
+      "id": "ADVENTURE",
+      "nameTr": "Macera",
+      "nameEn": "Adventure",
+      "subgenresTr": ["Anlatı", "Keşif"],
+      "techDesignRatioBps": 3800,
+      "onlineFocused": false,
+      "pillarWeightsBps": {
+        "networkInfra": 300,
+        "coreGameplay": 1400,
+        "narrative": 2600,
+        "economyBalance": 400,
+        "levelTableDesign": 1600,
+        "botAiAntiCheat": 300,
+        "visualUi": 1600,
+        "audioAtmosphere": 1500,
+        "communityLiveOps": 300
+      }
+    },
+    {
+      "id": "RACING",
+      "nameTr": "Yarış",
+      "nameEn": "Racing",
+      "subgenresTr": ["Sokak Yarışı", "Drift", "Arcade"],
+      "techDesignRatioBps": 6200,
+      "onlineFocused": false,
+      "pillarWeightsBps": {
+        "networkInfra": 1100,
+        "coreGameplay": 2000,
+        "narrative": 300,
+        "economyBalance": 900,
+        "levelTableDesign": 1500,
+        "botAiAntiCheat": 1300,
+        "visualUi": 1500,
+        "audioAtmosphere": 1000,
+        "communityLiveOps": 400
+      }
+    },
+    {
+      "id": "PLATFORMER",
+      "nameTr": "Platform",
+      "nameEn": "Platformer",
+      "subgenresTr": ["Retro 2D", "Hassas Platform"],
+      "techDesignRatioBps": 4500,
+      "onlineFocused": false,
+      "pillarWeightsBps": {
+        "networkInfra": 300,
+        "coreGameplay": 2400,
+        "narrative": 600,
+        "economyBalance": 500,
+        "levelTableDesign": 2300,
+        "botAiAntiCheat": 400,
+        "visualUi": 1800,
+        "audioAtmosphere": 1300,
+        "communityLiveOps": 400
+      }
+    }
+  ],
+  "culturalTopics": [
+    {
+      "key": "KiraathaneMasa",
+      "nameTr": "Kıraathane / Masa",
+      "nameEn": "Teahouse Tabletop",
+      "rpCost": 0,
+      "cashCost": 0,
+      "minYear": 1984,
+      "starterUnlocked": true,
+      "preferredAudience": "EVERYONE",
+      "genreSynergyBps": { "TABLETOP": 15000, "PUZZLE": 12000, "SIMULATION": 11500, "HORROR": 6000 }
+    },
+    {
+      "key": "EsnafBufe",
+      "nameTr": "Esnaf & Büfe",
+      "nameEn": "Street Diner & Shop",
+      "rpCost": 0,
+      "cashCost": 0,
+      "minYear": 1984,
+      "starterUnlocked": true,
+      "preferredAudience": "EVERYONE",
+      "genreSynergyBps": { "SIMULATION": 15000, "HYPER_CASUAL": 13500, "STRATEGY": 12000, "ESPORTS": 5500 }
+    },
+    {
+      "key": "InternetKafe",
+      "nameTr": "İnternet Kafe",
+      "nameEn": "LAN Internet Cafe",
+      "rpCost": 8,
+      "cashCost": 2000,
+      "minYear": 1984,
+      "starterUnlocked": false,
+      "preferredAudience": "TEENS",
+      "genreSynergyBps": { "SIMULATION": 15000, "ESPORTS": 14500, "STRATEGY": 12500, "TABLETOP": 11000 }
+    },
+    {
+      "key": "HaliSahaFutbol",
+      "nameTr": "Halı Saha & Futbol",
+      "nameEn": "Turf Pitch Football",
+      "rpCost": 10,
+      "cashCost": 2500,
+      "minYear": 1984,
+      "starterUnlocked": false,
+      "preferredAudience": "EVERYONE",
+      "genreSynergyBps": { "STRATEGY": 14500, "SIMULATION": 14500, "ESPORTS": 13500, "HYPER_CASUAL": 12500 }
+    },
+    {
+      "key": "DolmusTir",
+      "nameTr": "Dolmuş & Tır Şoförlüğü",
+      "nameEn": "Minibus & Trucker",
+      "rpCost": 10,
+      "cashCost": 2500,
+      "minYear": 1984,
+      "starterUnlocked": false,
+      "preferredAudience": "EVERYONE",
+      "genreSynergyBps": { "RACING": 15000, "SIMULATION": 14500, "OPEN_WORLD_RP": 13000, "HYPER_CASUAL": 12000 }
+    },
+    {
+      "key": "TarihiDestan",
+      "nameTr": "Tarihi Destan",
+      "nameEn": "Historical Epic",
+      "rpCost": 14,
+      "cashCost": 4000,
+      "minYear": 1985,
+      "starterUnlocked": false,
+      "preferredAudience": "TEENS",
+      "genreSynergyBps": { "STRATEGY": 15000, "RPG": 14500, "ACTION": 14000, "OPEN_WORLD_RP": 13500 }
+    },
+    {
+      "key": "AnadoluMitolojisi",
+      "nameTr": "Anadolu Mitolojisi",
+      "nameEn": "Anatolian Mythology",
+      "rpCost": 14,
+      "cashCost": 4200,
+      "minYear": 1985,
+      "starterUnlocked": false,
+      "preferredAudience": "TEENS",
+      "genreSynergyBps": { "RPG": 15000, "ADVENTURE": 14500, "ACTION": 13500, "PLATFORMER": 13000 }
+    },
+    {
+      "key": "YerliKorku",
+      "nameTr": "Yerli Korku",
+      "nameEn": "Folklore Village Horror",
+      "rpCost": 12,
+      "cashCost": 3000,
+      "minYear": 1984,
+      "starterUnlocked": false,
+      "preferredAudience": "MATURE",
+      "genreSynergyBps": { "HORROR": 15000, "ADVENTURE": 14000, "ACTION": 11500, "KIDS": 5000 }
+    },
+    {
+      "key": "ApartmanYonetimi",
+      "nameTr": "Apartman & Site Yönetimi",
+      "nameEn": "Apartment Council",
+      "rpCost": 12,
+      "cashCost": 3200,
+      "minYear": 1986,
+      "starterUnlocked": false,
+      "preferredAudience": "EVERYONE",
+      "genreSynergyBps": { "SIMULATION": 15000, "STRATEGY": 13500, "PUZZLE": 12000, "OPEN_WORLD_RP": 12500 }
+    },
+    {
+      "key": "OtoSanayiGaleri",
+      "nameTr": "Oto Sanayi & Modifiye",
+      "nameEn": "Auto Garage & Tuning",
+      "rpCost": 14,
+      "cashCost": 3800,
+      "minYear": 1986,
+      "starterUnlocked": false,
+      "preferredAudience": "TEENS",
+      "genreSynergyBps": { "RACING": 15000, "SIMULATION": 14500, "OPEN_WORLD_RP": 13500, "STRATEGY": 11000 }
+    },
+    {
+      "key": "KuryeDepo",
+      "nameTr": "Kurye & E-Ticaret Deposu",
+      "nameEn": "Courier & Warehouse",
+      "rpCost": 14,
+      "cashCost": 3600,
+      "minYear": 1988,
+      "starterUnlocked": false,
+      "preferredAudience": "EVERYONE",
+      "genreSynergyBps": { "HYPER_CASUAL": 14500, "SIMULATION": 14500, "RACING": 13000, "STRATEGY": 12500 }
+    },
+    {
+      "key": "SecimMuhtarlik",
+      "nameTr": "Seçim & Muhtarlık",
+      "nameEn": "Local Election Satire",
+      "rpCost": 16,
+      "cashCost": 4500,
+      "minYear": 1988,
+      "starterUnlocked": false,
+      "preferredAudience": "TEENS",
+      "genreSynergyBps": { "STRATEGY": 15000, "SIMULATION": 14500, "ADVENTURE": 12500, "TABLETOP": 11000 }
+    }
+  ]
+}
